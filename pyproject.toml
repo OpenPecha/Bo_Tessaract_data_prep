@@ -3,18 +3,25 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "project_name"
-version = "0.0.1"
+name = "bo_tessaract_data_prep"
+version = "0.1.0"
 authors = [
   { name="OpenPecha", email="dev@openpecha.org" },
 ]
-description = "A small example package"
+description = "Prepare Tibetan OCR training data in Tesseract format from HuggingFace datasets"
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
+]
+dependencies = [
+    "datasets",
+    "scikit-learn",
+    "Pillow",
+    "requests",
+    "tqdm",
 ]
 
 [project.optional-dependencies]
@@ -24,7 +31,9 @@ dev = [
     "pre-commit",
 ]
 
+[project.scripts]
+bo-tessaract-prep = "bo_tessaract_data_prep.cli:main"
 
 [project.urls]
-"Homepage" = "https://github.com/OpenPecha/openpecha-project-template"
-"Bug Tracker" = "https://github.com/OpenPecha/openpecha-project-template/issues"
+"Homepage" = "https://github.com/OpenPecha/Bo_Tessaract_data_prep"
+"Bug Tracker" = "https://github.com/OpenPecha/Bo_Tessaract_data_prep/issues"

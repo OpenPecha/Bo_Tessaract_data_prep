@@ -1,5 +1,5 @@
-from project_name.example import add_one
+from bo_tessaract_data_prep import __version__
 
 
-def test_add_one():
-    assert add_one(1) == 2
+def test_version():
+    assert __version__ == "0.1.0"
